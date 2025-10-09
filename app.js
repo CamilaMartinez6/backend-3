@@ -1,3 +1,9 @@
-import connectDB from "./config/mongoose.js";
+import express from "express";
+import mocksRouter from "./routes/mocks.router.js";
 
-connectDB();
+const app = express();
+app.use(express.json());
+app.use("/api/mocks", mocksRouter);
+
+export default app;
+
